@@ -69,9 +69,9 @@
         <h2 class="text-2xl font-semibold">Meters and posters</h2>
         <p class="mt-2 max-w-prose text-muted">
             Every meter is drawn from the audio that is playing, frame by frame. A demo track is loaded in the player at the bottom: press play,
-            then click a picture here to show that meter, and again to hide it. Up to <span x-text="$store.player.maxPanels"></span> meters can show at once, next to the player or in full screen (F).
+            then click a picture here to show that meter, and again to hide it. Up to <span x-text="$store.player.maxPanels">four</span> meters can show at once, next to the player or in full screen (F).
         </p>
-        <h3 class="mt-6 text-xs uppercase tracking-widest text-muted">Meters · <span x-text="$store.player.visualizerList.filter((v) => ! v.group).length"></span></h3>
+        <h3 class="mt-6 text-xs uppercase tracking-widest text-muted">Meters<span x-show="$store.player.visualizerList.length"> · <span x-text="$store.player.visualizerList.filter((v) => ! v.group).length"></span></span></h3>
         <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             <template x-for="v in $store.player.visualizerList.filter((v) => ! v.group)" :key="v.id">
                 <button type="button" :aria-pressed="$store.player.hasMeter(v.id)" :title="v.label"
@@ -107,7 +107,7 @@
                         </button>
                     </template>
                 </div>
-                <p x-show="g.name === 'Posters'" class="mt-3 max-w-prose text-xs text-muted">
+                <p x-show="g.name === 'Posters'" class="mt-3 max-w-prose text-muted">
                     Posters are drawn like printed posters, with the artist, title and album of the playing track on them. Their shapes move with
                     the music: in Arches, Fan and Pillars each shape is a frequency range that grows with its energy; in Lens the two discs are the
                     two channels, and they overlap more as the channels become more alike; Halftone and Facets scroll like a spectrogram.
@@ -143,6 +143,8 @@
         <p class="mt-2 max-w-prose text-muted">
             The analysis looks at the audio itself, not only the tags and the file format. Each file is decoded once and measured: dynamic range, loudness, true peak,
             clipped peaks and where the spectrum ends. From these it flags probable upsampling, probable lossy sources and other problems.
+        </p>
+        <p class="mt-3 max-w-prose text-muted">
             The findings view lists the files with a finding, worst first, and the findings of the selected file are on the right. The truth view lists every file.
             The analysis runs on the server as its own step, after a scan, and never changes the files.
         </p>
@@ -155,7 +157,9 @@
     <section id="themes" x-data class="scroll-mt-8 py-10">
         <h2 class="text-2xl font-semibold">Themes</h2>
         <p class="mt-2 max-w-prose text-muted">
-            <span x-text="$store.player.themes.length"></span> themes are included. Click one to change the colours, the fonts and the corners of the whole page, the meters included. The choice is saved in this browser.
+            <span x-text="$store.player.themes.length">Several</span> themes are included. Click one to change the colours, the fonts and the corners of the whole page, the meters included. The choice is saved in this browser.
+            A theme is a small JSON file with six colours, a corner radius and a font; the theme studio edits a copy and exports or imports it
+            (<a href="/docs/themes" class="underline hover:text-accent">the format is in the guide</a>).
         </p>
         <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <template x-for="t in $store.player.themes" :key="t.id">
@@ -173,32 +177,6 @@
                 </button>
             </template>
         </div>
-    </section>
-
-    <section class="grid gap-10 py-10 md:grid-cols-2">
-        <div>
-            <h2 class="text-2xl font-semibold">A theme is a JSON file</h2>
-            <p class="mt-2 max-w-prose text-muted">
-                It holds six colours, the corner radius, the font and, optionally, another font for the text on the meters. It is small
-                enough to paste into a chat. The theme studio edits a copy with a live meter preview, and exports or imports the JSON.
-            </p>
-        </div>
-@verbatim
-        <pre class="overflow-x-auto rounded-theme border border-white/10 bg-surface p-4 text-xs leading-relaxed text-muted"><code>{
-  "id": "terminal",
-  "name": "Terminal",
-  "colors": {
-    "bg": "#000000",
-    "surface": "#07140a",
-    "text": "#b6ffbd",
-    "muted": "#4f8a57",
-    "accent": "#39ff6a",
-    "accent2": "#b6ff3a"
-  },
-  "radius": "0rem",
-  "font": "ui-monospace, 'SF Mono', Menlo, monospace"
-}</code></pre>
-@endverbatim
     </section>
 
     <section class="py-10">
@@ -222,12 +200,12 @@
 
     <section id="clients" class="scroll-mt-8 border-t border-white/10 py-10">
         <h2 class="text-2xl font-semibold">Clients</h2>
-        <p class="mt-2 max-w-prose text-muted">The web app, a terminal client, an Android app and an iOS app all talk to the same server. They show the same library and the same list of meters; the posters are in the web app, and the terminal client draws most of them.</p>
+        <p class="mt-2 max-w-prose text-muted">The web app, a terminal client, an Android app and an iOS app all talk to the same server. They show the same library and the same list of meters. The posters are in the web app and the Android app, and the terminal client draws most of them; the iOS app has no posters.</p>
         <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ([
                 ['Web', 'The library, the player and the theme studio in a browser. Everything has a key, a toolbar button, or both.'],
                 ['Terminal', 'Written in Rust. It decodes the audio itself, so the meters are computed from the decoded samples. It has the twelve plain meters, the file-truth table, search with filters, loudness matching and A/B compare. Build it from tui/.'],
-                ['Android', 'One app for phones, tablets and Android TV, with lock-screen controls and the twelve plain meters. A beta; the APK is below.'],
+                ['Android', 'One app for phones, tablets and Android TV, with lock-screen controls, the twelve plain meters and the posters. A beta; the APK is below.'],
                 ['iOS', 'A SwiftUI app for iPhone and iPad with background playback and nine of the twelve plain meters. Build it from ios/; it is not in the App Store.'],
             ] as [$client, $text])
                 <div class="rounded-theme border border-white/10 bg-surface p-5">

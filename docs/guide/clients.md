@@ -1,6 +1,6 @@
 # Clients
 
-Besides the web app there are three clients. They talk to the same server, show the same library, shared music and playlists, and use the list of meters saved in the account. They have the twelve plain meters (the iOS app has nine of them); the posters are in the web app, and the terminal client draws all but Circuit and Terrain.
+Besides the web app there are three clients. They talk to the same server, show the same library, shared music and playlists, and use the list of meters saved in the account. They have the twelve plain meters (the iOS app has nine of them); the posters are in the web app and the Android app (phone and TV), the terminal client draws all but Circuit and Terrain, and the iOS app has none.
 
 All of them need the address of the server. Over the internet the server must use https.
 
@@ -11,7 +11,7 @@ One app for phones, tablets and Android TV. It needs Android 8 or newer.
 - **Getting it.** A server can offer the APK on its start page. It is not on the Play Store, so Android asks to allow installs from the browser, and Play Protect may warn about an unknown developer. To build it instead: `cd android && ./gradlew :app:assembleDebug` (needs the Android SDK and a JDK).
 - **Sign in on a phone or tablet.** Type the server's address, the username and the password.
 - **Sign in on a TV.** The TV shows a code. On a phone or computer, sign in to the web app, open `/device` on the server and type the code.
-- **What it has.** Library with folders, shared music, playlists, search, the meters, background playback with lock-screen controls, and D-pad navigation on a TV.
+- **What it has.** Library with folders, shared music, playlists, search, the meters and posters, background playback with lock-screen controls, and D-pad navigation on a TV.
 
 ## iOS
 
