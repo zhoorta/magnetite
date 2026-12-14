@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [semver
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+### Added
+- Eleven new poster meters in the web and Android apps: Airport, Pylon, Camera, Stacks, Swatches, Viewdata, Prompt, Network, Junction, Play & Watch and Mothership.
+- An install script for the terminal client.
+
+### Changed
+- Android TV: a folder shows as a pile of cards with a cover on top.
+
+### Security
+- Updated Laravel, Livewire, getID3 and other packages for security advisories.
+
 ## [0.1.0] - 2026-11-17
 
 ### Added

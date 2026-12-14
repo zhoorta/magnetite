@@ -208,7 +208,8 @@ class LibraryScanner
      */
     private function codec(array $info, string $path): ?string
     {
-        if (($info['fileformat'] ?? null) === 'quicktime') {
+        // getID3 names MP4 containers 'mp4' or 'quicktime', depending on the file and the getID3 version.
+        if (in_array($info['fileformat'] ?? null, ['quicktime', 'mp4'], true)) {
             return $this->quicktimeCodec($path) ?? (($info['audio']['dataformat'] ?? '') ?: null);
         }
 
